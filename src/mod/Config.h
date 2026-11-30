@@ -21,4 +21,5 @@ nlohmann::json makeConfigSchemaJson();
 
 template <> struct pl::config::Schema<clange_me::ModConfig> {
     static constexpr std::string_view title = "Extra Buttons Config";
-    static constexpr std::string_view description =
+    static constexpr std::string_view description = "Configuration for extra buttons";
+};
