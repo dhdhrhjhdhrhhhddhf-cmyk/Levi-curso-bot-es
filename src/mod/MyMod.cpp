@@ -1,24 +1,32 @@
 #pragma once
 
-#include <string>
-#include <string_view>
+#include <optional>
 
-#include <pl/Config.hpp>
+#include "mod/Config.h"
+
+#include <pl/Mod.hpp>
 
 namespace clange_me {
 
-struct ModConfig {
-    int version = 1;
-    bool enabled = true;
-    bool showShiftButton = true;
-    int buttonSize = 100;
+class ClangeMeMod {
+  public:
+    static ClangeMeMod &instance();
+
+    ClangeMeMod();
+
+    [[nodiscard]] ll::mod::NativeMod &getSelf() const { return mSelf; }
+
+    bool load();
+    bool enable();
+    bool disable();
+    bool unload();
+
+  private:
+    bool registerButtons();
+
+    ll::mod::NativeMod &mSelf;
+    ModConfig mConfig;
+    std::optional<pl::config::ConfigFile<ModConfig>> mConfigFile;
 };
 
-nlohmann::json makeDefaultConfigJson();
-nlohmann::json makeConfigSchemaJson();
-
 } // namespace clange_me
-
-template <> struct pl::config::Schema<clange_me::ModConfig> {
-    static constexpr std::string_view title = "Extra Buttons Config";
-    static constexpr std::string_view description =
