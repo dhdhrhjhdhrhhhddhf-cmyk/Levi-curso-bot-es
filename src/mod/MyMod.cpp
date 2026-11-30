@@ -1,32 +1,38 @@
-#pragma once
 
-#include <optional>
-
-#include "mod/Config.h"
-
-#include <pl/Mod.hpp>
+#include "mod/MyMod.h"
 
 namespace clange_me {
 
-class ClangeMeMod {
-  public:
-    static ClangeMeMod &instance();
+ClangeMeMod &ClangeMeMod::instance() {
+    static ClangeMeMod mod;
+    return mod;
+}
 
-    ClangeMeMod();
+ClangeMeMod::ClangeMeMod()
+    : mSelf(*ll::mod::NativeMod::current()) {}
 
-    [[nodiscard]] ll::mod::NativeMod &getSelf() const { return mSelf; }
+bool ClangeMeMod::load() {
+    getSelf().getLogger().debug("Loading...");
+    return true;
+}
 
-    bool load();
-    bool enable();
-    bool disable();
-    bool unload();
+bool ClangeMeMod::enable() {
+    getSelf().getLogger().debug("Enabling...");
+    return true;
+}
 
-  private:
-    bool registerButtons();
+bool ClangeMeMod::disable() {
+    getSelf().getLogger().debug("Disabling...");
+    return true;
+}
 
-    ll::mod::NativeMod &mSelf;
-    ModConfig mConfig;
-    std::optional<pl::config::ConfigFile<ModConfig>> mConfigFile;
-};
+bool ClangeMeMod::unload() {
+    getSelf().getLogger().debug("Unloading...");
+    return true;
+}
+
+bool ClangeMeMod::registerButtons() {
+    return true;
+}
 
 } // namespace clange_me
